@@ -1,0 +1,382 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+*:focus {
+    outline: none;
+}
+/* Visible keyboard focus */
+*:focus-visible {
+    outline: 3px solid #e09f3e;
+    outline-offset: 4px;
+}
+
+/* Sidebar keyboard focus */
+.sidebar a:focus-visible {
+    background-color: #365b78;
+    color: white;
+    outline: 3px solid #e09f3e;
+    outline-offset: 3px;
+}
+
+/* Tile button keyboard focus */
+.tile-title:focus-visible {
+    outline: 4px solid #e09f3e;
+    outline-offset: -4px;
+}
+
+/* Comment form keyboard focus */
+.comment-form input:focus-visible,
+.comment-form textarea:focus-visible,
+.reply-form input:focus-visible,
+.reply-form textarea:focus-visible {
+    border: 2px solid #365b78;
+    outline: 3px solid #e09f3e;
+    outline-offset: 2px;
+}
+
+/* Button keyboard focus */
+button:focus-visible {
+    outline: 3px solid #e09f3e;
+    outline-offset: 3px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Header */
+header {
+    text-align: center;
+    background-color: #243447;
+    color: white;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.authors {
+    font-size: 16px;
+}
+
+/* Main content */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Image section */
+.image-section {
+    width: 100%;
+    height: 350px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Tile grid */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+
+    align-items: start;
+}
+
+/* Individual tiles */
+.tile {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    /* Makes each tile square when closed */
+    min-height: 250px;
+    align-self: start;
+}
+
+/* Tile titles */
+.tile-title {
+    width: 100%;
+    min-height: 250px;
+    padding: 25px;
+    border: none;
+    background-color: #365b78;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.3s;
+}
+
+.tile-title:hover {
+    background-color: #1d405c;
+}
+
+/* Expandable content */
+.tile-content {
+    display: none;
+    padding: 25px;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+/* When tile is expanded */
+.tile.active .tile-title {
+    min-height: 80px;
+}
+
+.tile.active .tile-content {
+    display: block;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .tiles {
+        grid-template-columns: 1fr;
+    }
+
+    .tile-title {
+        min-height: 180px;
+    }
+}
+
+
+/* Comments section */
+.comments-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.comments-section h2 {
+    font-size: 28px;
+    color: #243447;
+}
+
+.comments-section > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Comment form */
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.comment-form input,
+.comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.comment-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.comment-form button,
+.reply-button,
+.reply-form button {
+    background-color: #365b78;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.comment-form button:hover,
+.reply-button:hover,
+.reply-form button:hover {
+    background-color: #1d405c;
+}
+
+/* Individual comments */
+.comment {
+    background-color: #f4f6f8;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border-left: 4px solid #365b78;
+}
+
+.comment-author {
+    font-weight: bold;
+    color: #243447;
+    margin-bottom: 8px;
+}
+
+.comment-text {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Replies */
+.replies {
+    margin-left: 30px;
+    margin-top: 15px;
+    padding-left: 15px;
+    border-left: 2px solid #ccc;
+}
+
+.reply-button {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Reply form */
+.reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.reply-form input,
+.reply-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.reply-form textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    .comments-section {
+        padding: 18px;
+    }
+
+    .replies {
+        margin-left: 12px;
+        padding-left: 10px;
+    }
+}
+
+
+
+/* Fixed sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 190px;
+    height: 100vh;
+
+    background-color: #243447;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* Sidebar heading */
+.sidebar h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Sidebar links */
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 12px;
+    border-radius: 6px;
+    font-size: 15px;
+
+    transition: background-color 0.2s;
+}
+
+/* Hover effect */
+.sidebar a:hover {
+    background-color: #365b78;
+}
+
+/* Currently selected tab */
+.sidebar a.active {
+    background-color: #365b78;
+    border-left: 4px solid white;
+    font-weight: bold;
+}
+
+/* Leave room for sidebar */
+body {
+    padding-left: 190px;
+    scroll-behavior: smooth;
+}
+
+/* Prevent headings and tiles from hiding behind anything */
+.tile {
+    scroll-margin-top: 25px;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 125px;
+        padding: 15px 8px;
+    }
+
+    .sidebar a {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .sidebar h3 {
+        font-size: 16px;
+    }
+
+    body {
+        padding-left: 125px;
+    }
+}
